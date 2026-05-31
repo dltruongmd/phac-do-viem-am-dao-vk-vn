@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phác Đồ Điều Trị Viêm Âm Đạo — BV & VVC</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --navy:       #0d2137;
+  --navy-mid:   #1a3a56;
+  --teal:       #0e7c7b;
+  --teal-light: #12a09f;
+  --teal-pale:  #e4f4f4;
+  --amber:      #c07d2a;
+  --amber-pale: #fdf3e3;
+  --rose:       #b53a3a;
+  --rose-pale:  #fdf0f0;
+  --sage:       #3a7a52;
+  --sage-pale:  #eaf4ee;
+  --slate:      #5a6a7a;
+  --border:     #dce4ec;
+  --bg:         #f4f7fa;
+  --bg-white:   #ffffff;
+  --text:       #1c2b3a;
+  --text-mid:   #3d5066;
+  --text-muted: #6b7e90;
+  --shadow-sm:  0 1px 4px rgba(13,33,55,.06);
+  --shadow:     0 3px 16px rgba(13,33,55,.09);
+  --shadow-lg:  0 8px 40px rgba(13,33,55,.13);
+  --r:          10px;
+  --r-sm:       6px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); text-decoration: none; }
+
+/* ═══════════════════════════════════════════
+   NAV TABS (sticky)
+═══════════════════════════════════════════ */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-sticky::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+.nav-tab:hover { color: rgba(255,255,255,0.85); }
+.nav-tab.active {
+  color: #fff;
+  border-bottom-color: var(--teal-light);
+}
+
+/* ═══════════════════════════════════════════
+   HERO HEADER
+═══════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0e4a6a 100%);
+  color: white;
+  padding: 52px 0 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.chip-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #5ce0d8;
+  animation: blink 2.4s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+.hero h1 span { color: #5ce0d8; font-style: italic; }
+.hero-sub {
+  font-size: 14px;
+  opacity: .7;
+  max-width: 560px;
+  font-weight: 300;
+}
+.hero-sources {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11.5px;
+  opacity: .6;
+}
+.hero-sources span::before { content: '📌 '; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 44px 32px 80px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION HEADINGS
+═══════════════════════════════════════════ */
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 52px 0 22px;
+}
+.sec-head:first-child { margin-top: 0; }
+.sec-badge {
+  background: var(--teal);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.sec-badge.amber { background: var(--amber); }
+.sec-badge.rose  { background: var(--rose); }
+.sec-badge.navy  { background: var(--navy); }
+.sec-badge.sage  { background: var(--sage); }
+
+.sec-head h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--navy);
+}
+
+.subsec {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: var(--navy-mid);
+  margin: 28px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.subsec::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 18px;
+  background: var(--teal);
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   PATIENT GROUP TOGGLE (tabs)
+═══════════════════════════════════════════ */
+.group-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.group-btn {
+  border: 2px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  cursor: pointer;
+  background: var(--bg-white);
+  text-align: left;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.group-btn::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--teal);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.group-btn:hover { border-color: var(--teal-light); box-shadow: var(--shadow); }
+.group-btn.active { border-color: var(--teal); background: var(--teal-pale); }
+.group-btn.active::before { opacity: 1; }
+.group-btn.group-warts { }
+.group-btn.group-warts::before { background: var(--amber); }
+.group-btn.group-warts.active { border-color: var(--amber); background: var(--amber-pale); }
+.gb-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+.gb-title { font-weight: 600; font-size: 13.5px; color: var(--navy); display: block; }
+.gb-desc  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.card-head {
+  padding: 13px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ch-teal   { background: var(--teal-pale);  color: var(--teal); }
+.ch-amber  { background: var(--amber-pale); color: var(--amber); }
+.ch-rose   { background: var(--rose-pale);  color: var(--rose); }
+.ch-sage   { background: var(--sage-pale);  color: var(--sage); }
+.ch-navy   { background: #e8eef4; color: var(--navy); }
+.card-body { padding: 18px 20px; }
+
+/* ═══════════════════════════════════════════
+   DRUG LINE
+═══════════════════════════════════════════ */
+.drug-line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.drug-line:last-child { border-bottom: none; padding-bottom: 0; }
+.dl-rank {
+  min-width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  flex-shrink: 0; margin-top: 2px;
+}
+.dl-rank.first  { background: var(--teal);  color: white; }
+.dl-rank.alt    { background: #dce4ec; color: var(--slate); }
+.dl-rank.warn   { background: var(--amber); color: white; }
+.dl-content { flex: 1; }
+.dl-drug {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 14px;
+  font-family: 'DM Mono', monospace;
+}
+.dl-detail {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.dl-note {
+  display: inline-block;
+  background: var(--teal-pale);
+  color: var(--teal);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.dl-note.warn { background: var(--amber-pale); color: var(--amber); }
+.dl-note.alert { background: var(--rose-pale); color: var(--rose); }
+
+/* ═══════════════════════════════════════════
+   COMPARISON TABLE
+═══════════════════════════════════════════ */
+.tbl-wrap { overflow-x: auto; margin: 16px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--bg-white);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+thead tr { background: var(--navy); color: white; }
+thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: #fafbfc; }
+tbody tr:hover { background: var(--teal-pale); transition: .15s; }
+td { padding: 10px 14px; color: var(--text-mid); vertical-align: top; line-height: 1.5; }
+td strong { color: var(--text); }
+td.warn-cell { background: var(--rose-pale); }
+
+/* ═══════════════════════════════════════════
+   ALERT BOXES
+═══════════════════════════════════════════ */
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--r);
+  border-left: 4px solid;
+  margin: 14px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.alert-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+.alert-body strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+.al-info    { background: var(--teal-pale);  border-color: var(--teal);  }
+.al-warn    { background: var(--amber-pale); border-color: var(--amber); }
+.al-danger  { background: var(--rose-pale);  border-color: var(--rose);  }
+.al-sage    { background: var(--sage-pale);  border-color: var(--sage);  }
+
+/* ═══════════════════════════════════════════
+   SPECIAL NOTE (warts section)
+═══════════════════════════════════════════ */
+.warts-note {
+  background: linear-gradient(135deg, var(--amber-pale) 0%, #fff8f0 100%);
+  border: 1px solid #e8c88a;
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin: 16px 0;
+  position: relative;
+}
+.warts-note::before {
+  content: '⚡';
+  position: absolute;
+  top: -12px; left: 16px;
+  background: var(--amber);
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.warts-note h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 10px;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   CONDYLOMA TREATMENT SECTION
+═══════════════════════════════════════════ */
+.warts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.warts-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.warts-card .wc-loc {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--slate);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wc-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.warts-card h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.warts-card p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════════════════
+   SEQUENCE FLOW
+═══════════════════════════════════════════ */
+.seq-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 16px 0;
+}
+.seq-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  position: relative;
+}
+.seq-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 32px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--border);
+}
+.seq-num {
+  width: 30px; height: 30px;
+  background: var(--teal);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.seq-num.amber { background: var(--amber); }
+.seq-num.rose  { background: var(--rose); }
+.seq-content {
+  flex: 1;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.seq-content h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.seq-content p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+/* ═══════════════════════════════════════════
+   SUMMARY TABLE (big comparison)
+═══════════════════════════════════════════ */
+.sum-tbl-wrap { overflow-x: auto; margin: 20px 0; }
+.sum-tbl {
+  min-width: 600px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.sum-tbl .col-cat { background: #e8eef4; font-weight: 600; color: var(--navy); }
+.sum-tbl thead tr { background: var(--navy); color: white; }
+.sum-tbl thead th { padding: 12px 16px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.sum-tbl td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.sum-tbl tr:last-child td { border-bottom: none; }
+.sum-tbl .col1 { color: var(--text-mid); }
+.sum-tbl .col2 { background: rgba(14,124,123,.04); }
+.sum-tbl .col3 { background: rgba(192,125,42,.04); }
+
+/* ═══════════════════════════════════════════
+   TAGS
+═══════════════════════════════════════════ */
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.tag-ok    { background: var(--sage-pale);  color: var(--sage); }
+.tag-warn  { background: var(--amber-pale); color: var(--amber); }
+.tag-no    { background: var(--rose-pale);  color: var(--rose); }
+.tag-new   { background: #e8f0ff; color: #2952a3; }
+
+/* ═══════════════════════════════════════════
+   REFERENCES
+═══════════════════════════════════════════ */
+.ref-wrap { margin-top: 8px; }
+.ref-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.ref-item:last-child { border-bottom: none; }
+.ref-n {
+  min-width: 24px; height: 24px;
+  background: #e8eef4;
+  color: var(--navy-mid);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════════
+   PRINT
+═══════════════════════════════════════════ */
+@media print {
+  .nav-sticky { display: none; }
+  body { background: white; font-size: 12px; }
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card, .warts-card, .seq-content { box-shadow: none; }
+  .panel { display: block !important; }
+  .group-toggle { display: none; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .hero-inner, .wrap { padding-left: 18px; padding-right: 18px; }
+  .group-toggle { grid-template-columns: 1fr; }
+  .warts-grid { grid-template-columns: 1fr; }
+  .nav-tab { padding: 12px 15px; font-size: 11.5px; }
+}
+
+/* ═══════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════ */
+.divider {
+  border: none;
+  border-top: 2px dashed var(--border);
+  margin: 36px 0;
+}
+
+/* ═══════════════════════════════════════════
+   PILL LABEL
+═══════════════════════════════════════════ */
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.pl-teal   { background: var(--teal);  color: white; }
+.pl-amber  { background: var(--amber); color: white; }
+.pl-rose   { background: var(--rose);  color: white; }
+.pl-navy   { background: var(--navy);  color: white; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-chips">
+      <div class="chip"><span class="chip-dot"></span> Tài liệu chuyên khoa</div>
+      <div class="chip">Da liễu — Phụ khoa</div>
+      <div class="chip">Cập nhật 5/2026</div>
+    </div>
+    <h1>Phác Đồ Điều Trị<br><span>Viêm Âm Đạo Do Vi Khuẩn & Vi Nấm</span></h1>
+    <p class="hero-sub">Trên bệnh nhân không có và có sùi mào gà âm đạo — theo CDC 2021 · WHO 2024 · BASHH 2024</p>
+    <div class="hero-sources">
+      <span>CDC STI Guidelines 2021</span>
+      <span>WHO 2024</span>
+      <span>BASHH Anogenital Warts 2024</span>
+      <span>ACOG 2024–2025</span>
+      <span>Sobel & Vempati, Microorganisms 2024</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav class="nav-sticky" id="mainNav">
+  <button class="nav-tab active" onclick="scrollTo('sec-bv')">BV — Vi khuẩn</button>
+  <button class="nav-tab" onclick="scrollTo('sec-vvc')">VVC — Vi nấm</button>
+  <button class="nav-tab" onclick="scrollTo('sec-smt')">Sùi mào gà</button>
+  <button class="nav-tab" onclick="scrollTo('sec-sum')">Tổng hợp</button>
+  <button class="nav-tab" onclick="scrollTo('sec-caution')">Cảnh báo</button>
+  <button class="nav-tab" onclick="scrollTo('sec-ref')">Tài liệu</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     MAIN
+══════════════════════════════════════ -->
+<main class="wrap">
+
+<!-- ═══════════════════════════
+     PHẦN I — BV
+═══════════════════════════ -->
+<div id="sec-bv">
+  <div class="sec-head">
+    <span class="sec-badge">Phần I</span>
+    <h2>Viêm Âm Đạo Do Vi Khuẩn (Bacterial Vaginosis — BV)</h2>
+  </div>
+
+  <!-- Chẩn đoán -->
+  <div class="card">
+    <div class="card-head ch-navy">🔬 Chẩn Đoán</div>
+    <div class="card-body">
+      <p style="margin-bottom:12px;font-size:13.5px;color:var(--text-mid);">Dùng <strong>tiêu chuẩn Amsel</strong> (≥3/4 tiêu chí) hoặc <strong>Nugent score</strong> từ nhuộm Gram dịch âm đạo (gold standard — CDC 2021).</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tiêu chí Amsel</th><th>Dương tính khi</th></tr></thead>
+          <tbody>
+            <tr><td>Khí hư đồng nhất, trắng xám, mỏng</td><td>Có</td></tr>
+            <tr><td>pH âm đạo</td><td>&gt; 4.5</td></tr>
+            <tr><td>Whiff test (KOH 10%)</td><td>Mùi cá tanh dương tính</td></tr>
+            <tr><td>Clue cells trên soi tươi</td><td>≥ 20% tế bào biểu mô</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle nhóm bệnh nhân -->
+  <div class="group-toggle" id="bv-toggle">
+    <button class="group-btn active" onclick="switchGroup('bv','no-warts')">
+      <span class="gb-icon">✅</span>
+      <span class="gb-title">Không có sùi mào gà</span>
+      <span class="gb-desc">Phác đồ BV chuẩn</span>
+    </button>
+    <button class="group-btn group-warts" onclick="switchGroup('bv','warts')">
+      <span class="gb-icon">⚠️</span>
+      <span class="gb-title">Có sùi mào gà âm đạo</span>
+      <span class="gb-desc">Phác đồ BV điều chỉnh</span>
+    </button>
+  </div>
+
+  <!-- PANEL: BV không SMG -->
+  <div class="panel active" id="bv-no-warts">
+    <div class="pill-label pl-teal">✅ BV — Không có sùi mào gà</div>
+
+    <div class="card">
+      <div class="card-head ch-teal">🟢 Phác Đồ Ưu Tiên (CDC 2021 / WHO 2024)</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">1A</div>
+          <div class="dl-content">
+            <div class="dl-drug">Metronidazole 500 mg uống</div>
+            <div class="dl-detail">2 lần/ngày × <strong>7 ngày</strong> — Lựa chọn đầu tay (CDC/WHO)</div>
+            <span class="dl-note">First-line</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">1B</div>
+          <div class="dl-content">
+            <div class="dl-drug">Metronidazole gel 0.75%</div>
+            <div class="dl-detail">Đặt âm đạo 1 lần/ngày × <strong>5 ngày</strong></div>
+            <span class="dl-note">First-line tại chỗ</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">1C</div>
+          <div class="dl-content">
+            <div class="dl-drug">Clindamycin cream 2%</div>
+            <div class="dl-detail">Đặt âm đạo lúc ngủ × <strong>7 ngày</strong></div>
+            <span class="dl-note">First-line tại chỗ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head ch-navy">🟡 Phác Đồ Thay Thế</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank alt">2A</div>
+          <div class="dl-content">
+            <div class="dl-drug">Tinidazole 2g uống</div>
+            <div class="dl-detail">Liều duy nhất — tuân thủ tốt, tránh khi mang thai</div>
+            <span class="dl-note warn">Tránh thai kỳ</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">2B</div>
+          <div class="dl-content">
+            <div class="dl-drug">Secnidazole 2g uống</div>
+            <div class="dl-detail">Liều duy nhất — tuân thủ tốt hơn Metro 7 ngày (RCT Phase III)</div>
+            <span class="dl-note">Tuân thủ tốt</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">2C</div>
+          <div class="dl-content">
+            <div class="dl-drug">Clindamycin 300 mg uống</div>
+            <div class="dl-detail">2 lần/ngày × 7 ngày — khi không dung nạp metronidazole</div>
+            <span class="dl-note warn">Kháng clindamycin tăng sau dùng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head ch-rose">🔴 BV Tái Phát (RBV — ≥ 3 đợt/năm)</div>
+      <div class="card-body">
+        <div class="alert al-info">
+          <div class="alert-icon">📌</div>
+          <div class="alert-body"><strong>Cập nhật ACOG 2025</strong>Lần đầu tiên ACOG khuyến cáo điều trị đồng thời bạn tình nam (concurrent sexual partner therapy) kết hợp kháng sinh uống và bôi tại chỗ cho RBV có triệu chứng.</div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank warn">★</div>
+          <div class="dl-content">
+            <div class="dl-drug">Metronidazole gel 0.75%</div>
+            <div class="dl-detail">Đặt âm đạo <strong>2 lần/tuần × &gt;3 tháng</strong> (ức chế duy trì)</div>
+            <span class="dl-note">Moderate evidence — 70% không tái phát</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank warn">★</div>
+          <div class="dl-content">
+            <div class="dl-drug">Boric acid âm đạo 600 mg/ngày × 30 ngày</div>
+            <div class="dl-detail">Phối hợp Nitroimidazole uống 7 ngày đồng thời (Phác đồ Sobel 2021)</div>
+            <span class="dl-note warn">CCĐ tuyệt đối khi mang thai</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">+</div>
+          <div class="dl-content">
+            <div class="dl-drug">Fluconazole 150 mg/tuần</div>
+            <div class="dl-detail">Phòng VVC trong giai đoạn dùng Metro gel dài hạn (40–50% bệnh nhân bị VVC bùng phát)</div>
+            <span class="dl-note">Dự phòng VVC đồng thời</span>
+          </div>
+        </div>
+        <div class="alert al-warn" style="margin-top:14px;">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-body"><strong>Lưu ý kháng metronidazole</strong>68% chủng <em>G. vaginalis</em> kháng metronidazole in vitro; 76% nhạy clindamycin. Khi thất bại, chuyển clindamycin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: BV CÓ SMG -->
+  <div class="panel" id="bv-warts">
+    <div class="pill-label pl-amber">⚠️ BV — Có sùi mào gà âm đạo</div>
+
+    <div class="warts-note">
+      <h4>Nguyên tắc điều chỉnh khi có sùi mào gà</h4>
+      <ul style="padding-left:18px;font-size:13.5px;color:var(--text-mid);line-height:1.8;">
+        <li>Điều trị BV <strong>trước</strong> hoặc đồng thời với sùi mào gà — viêm nhiễm mô làm tăng kích ứng khi dùng thuốc tại chỗ (Imiquimod, TCA)</li>
+        <li>Ưu tiên <strong>Metronidazole đường uống</strong> thay vì gel âm đạo để tránh xung đột cơ học với thuốc điều trị sùi</li>
+        <li>Clindamycin cream dạng dầu làm <strong>giảm hiệu quả bao cao su latex</strong> 5 ngày — cần tư vấn bệnh nhân</li>
+        <li>Sau khi BV ổn định, <strong>tuần tự mới bắt đầu</strong> điều trị sùi tại chỗ</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head ch-amber">📋 Phác Đồ BV Ưu Tiên Khi Có Sùi Mào Gà</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">1</div>
+          <div class="dl-content">
+            <div class="dl-drug">Metronidazole 500 mg uống × 7 ngày</div>
+            <div class="dl-detail">Ưu tiên hàng đầu — không dùng gel âm đạo đồng thời với thuốc điều trị sùi</div>
+            <span class="dl-note">Ưu tiên đường uống</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">2</div>
+          <div class="dl-content">
+            <div class="dl-drug">Tinidazole 2g uống — liều đơn</div>
+            <div class="dl-detail">Thay thế khi cần tuân thủ cao; tránh thai kỳ</div>
+            <span class="dl-note warn">Tránh thai kỳ</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">✗</div>
+          <div class="dl-content">
+            <div class="dl-drug">Clindamycin cream — HẠN CHẾ</div>
+            <div class="dl-detail">Tránh dùng đồng thời với thuốc đặt âm đạo điều trị sùi</div>
+            <span class="dl-note alert">Tránh dùng đồng thời</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seq-flow">
+      <div class="seq-step">
+        <div class="seq-num amber">1</div>
+        <div class="seq-content">
+          <h5>Điều trị BV hoàn tất</h5>
+          <p>Metronidazole uống × 7 ngày. Đánh giá hết triệu chứng BV sau 7–14 ngày.</p>
+        </div>
+      </div>
+      <div class="seq-step">
+        <div class="seq-num amber">2</div>
+        <div class="seq-content">
+          <h5>Xác nhận BV đã ổn</h5>
+          <p>Kiểm tra pH, clue cells, triệu chứng. Chỉ tiếp tục bước 3 khi BV đã kiểm soát.</p>
+        </div>
+      </div>
+      <div class="seq-step">
+        <div class="seq-num amber">3</div>
+        <div class="seq-content">
+          <h5>Bắt đầu điều trị sùi mào gà</h5>
+          <p>TCA 80–90% (trong âm đạo) hoặc Imiquimod/Podophyllotoxin (sùi ngoài) khi mô đã hết viêm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════
+     PHẦN II — VVC
+═══════════════════════════ -->
+<div id="sec-vvc">
+  <div class="sec-head">
+    <span class="sec-badge amber">Phần II</span>
+    <h2>Viêm Âm Đạo Do Vi Nấm (Vulvovaginal Candidiasis — VVC)</h2>
+  </div>
+
+  <!-- Phân loại -->
+  <div class="card">
+    <div class="card-head ch-amber">📊 Phân Loại Lâm Sàng VVC</div>
+    <div class="card-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Phân loại</th><th>Định nghĩa</th><th>Hướng xử trí</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Không biến chứng</strong></td>
+              <td>&lt;4 đợt/năm, nhẹ–trung bình, <em>C. albicans</em></td>
+              <td>Azole ngắn ngày</td>
+            </tr>
+            <tr>
+              <td><strong>Có biến chứng</strong></td>
+              <td>≥4 đợt/năm (RVVC), nặng, non-albicans hoặc kháng azole</td>
+              <td>Azole kéo dài / ức chế</td>
+            </tr>
+            <tr>
+              <td><strong>Nặng</strong></td>
+              <td>Ban đỏ lan rộng, phù nề vulva, nứt da, loét</td>
+              <td>Fluconazole 2 liều hoặc azole tại chỗ 10–14 ngày</td>
+            </tr>
+            <tr>
+              <td><strong>Non-albicans</strong></td>
+              <td><em>C. glabrata, C. tropicalis</em> — thường kháng azole</td>
+              <td>Boric acid / Nystatin / Ibrexafungerp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle nhóm bệnh nhân -->
+  <div class="group-toggle" id="vvc-toggle">
+    <button class="group-btn active" onclick="switchGroup('vvc','no-warts')">
+      <span class="gb-icon">✅</span>
+      <span class="gb-title">Không có sùi mào gà</span>
+      <span class="gb-desc">Phác đồ VVC chuẩn</span>
+    </button>
+    <button class="group-btn group-warts" onclick="switchGroup('vvc','warts')">
+      <span class="gb-icon">⚠️</span>
+      <span class="gb-title">Có sùi mào gà âm đạo</span>
+      <span class="gb-desc">Phác đồ VVC điều chỉnh</span>
+    </button>
+  </div>
+
+  <!-- PANEL: VVC không SMG -->
+  <div class="panel active" id="vvc-no-warts">
+    <div class="pill-label pl-teal">✅ VVC — Không có sùi mào gà</div>
+
+    <h3 class="subsec">VVC Không Biến Chứng</h3>
+    <div class="card">
+      <div class="card-head ch-teal">Azole Tại Chỗ (OTC) — Lựa Chọn Đầu Tay</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">1A</div>
+          <div class="dl-content">
+            <div class="dl-drug">Clotrimazole 1% cream / viên đặt</div>
+            <div class="dl-detail">× 7 ngày — an toàn, phổ biến, phù hợp thai kỳ</div>
+            <span class="dl-note">An toàn thai kỳ</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">1B</div>
+          <div class="dl-content">
+            <div class="dl-drug">Miconazole 2% cream</div>
+            <div class="dl-detail">× 7 ngày <em>hoặc</em> Miconazole 1.200 mg viên đặt liều duy nhất</div>
+            <span class="dl-note">OTC</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">1C</div>
+          <div class="dl-content">
+            <div class="dl-drug">Fluconazole 150 mg uống</div>
+            <div class="dl-detail">Liều đơn duy nhất — phổ biến, tiện lợi (Rx)</div>
+            <span class="dl-note warn">Tránh thai kỳ T1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsec">VVC Nặng (Severe VVC)</h3>
+    <div class="card">
+      <div class="card-head ch-amber">Phác Đồ VVC Nặng</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">A</div>
+          <div class="dl-content">
+            <div class="dl-drug">Fluconazole 150 mg uống</div>
+            <div class="dl-detail"><strong>Ngày 1 + Ngày 4</strong> (2 liều cách 72 giờ)</div>
+            <span class="dl-note">CDC 2021</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">B</div>
+          <div class="dl-content">
+            <div class="dl-drug">Azole tại chỗ</div>
+            <div class="dl-detail">10–14 ngày (bất kỳ azole nào)</div>
+            <span class="dl-note">Thay thế</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsec">VVC Tái Phát (RVVC — ≥ 4 đợt/năm)</h3>
+    <div class="card">
+      <div class="card-head ch-rose">Phác Đồ RVVC — Tấn Công + Duy Trì</div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;font-style:italic;">Cần đạt thuyên giảm hoàn toàn trước khi duy trì. Cân nhắc cấy nấm + kháng sinh đồ trước điều trị.</p>
+        <div class="drug-line">
+          <div class="dl-rank warn">★1</div>
+          <div class="dl-content">
+            <div class="dl-drug">Giai đoạn tấn công:</div>
+            <div class="dl-detail">Fluconazole 100–200 mg uống mỗi 3 ngày × 3 liều (ngày 1, 4, 7) <em>hoặc</em> Azole tại chỗ 7–14 ngày</div>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank warn">★2</div>
+          <div class="dl-content">
+            <div class="dl-drug">Giai đoạn duy trì:</div>
+            <div class="dl-detail">Fluconazole 100–150–200 mg uống <strong>mỗi tuần × 6 tháng</strong></div>
+            <span class="dl-note">CDC 2021 — Standard of care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head ch-navy" style="gap:10px;">🆕 <span>Thuốc Mới FDA Approved — RVVC</span></div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">★</div>
+          <div class="dl-content">
+            <div class="dl-drug">Oteseconazole (Vivjoa)</div>
+            <div class="dl-detail">FDA approved 28/4/2022 cho RVVC. ultraVIOLET study: 89.7% không tái phát trong 50 tuần duy trì. Tetrazole — cơ chế khác azole.</div>
+            <span class="dl-note">FDA 2022</span>
+            <span class="dl-note alert">CCĐ: phụ nữ có khả năng mang thai</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">★</div>
+          <div class="dl-content">
+            <div class="dl-drug">Ibrexafungerp (Brexafemme)</div>
+            <div class="dl-detail">Triterpenoid non-azole đầu tiên. FDA approved VVC cấp + RVVC dự phòng. RCT Phase 3 (Goje et al. AJOG 2025): 1 ngày/tháng × 6 tháng giảm đáng kể tái phát RVVC.</div>
+            <span class="dl-note tag-new">FDA 2025 — RVVC dự phòng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsec">Non-albicans Candida (C. glabrata, C. tropicalis…)</h3>
+    <div class="card">
+      <div class="card-head ch-rose">Xử Trí Non-albicans VVC</div>
+      <div class="card-body">
+        <div class="alert al-warn">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-body"><strong>Lưu ý</strong>~50% phụ nữ cấy dương non-albicans không có triệu chứng. Cần loại trừ nguyên nhân khác trước khi điều trị.</div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank first">1</div>
+          <div class="dl-content">
+            <div class="dl-drug">Boric acid âm đạo 600 mg/ngày × 14 ngày</div>
+            <div class="dl-detail">Lựa chọn đầu tay cho non-albicans kháng azole (CDC 2021)</div>
+            <span class="dl-note warn">CCĐ tuyệt đối khi mang thai</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">2</div>
+          <div class="dl-content">
+            <div class="dl-drug">Nystatin viên đặt 100.000 đơn vị/ngày × 14 ngày</div>
+            <div class="dl-detail">Thay thế boric acid</div>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">3</div>
+          <div class="dl-content">
+            <div class="dl-drug">Flucytosine cream 17% ± Amphotericin B cream 3%</div>
+            <div class="dl-detail">× 14 ngày — khi các lựa chọn trên thất bại</div>
+            <span class="dl-note alert">Chỉ dùng khi không còn lựa chọn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: VVC CÓ SMG -->
+  <div class="panel" id="vvc-warts">
+    <div class="pill-label pl-amber">⚠️ VVC — Có sùi mào gà âm đạo</div>
+
+    <div class="warts-note">
+      <h4>Điểm đặc biệt khi có sùi mào gà đồng thời</h4>
+      <ul style="padding-left:18px;font-size:13.5px;color:var(--text-mid);line-height:1.9;">
+        <li><strong>Ưu tiên điều trị VVC trước</strong> — mô viêm, ẩm ướt làm tăng tác dụng phụ của Imiquimod và Podophyllotoxin</li>
+        <li><strong>Fluconazole uống</strong> ưu tiên hơn đặt âm đạo để tránh tương tác cơ học với thuốc điều trị sùi tại chỗ</li>
+        <li>Clotrimazole/Miconazole dạng dầu có thể <strong>giảm hiệu quả bao cao su latex</strong> — cần cảnh báo bệnh nhân</li>
+        <li>Không dùng <strong>TCA hay Podophyllotoxin</strong> khi mô âm đạo đang viêm cấp do VVC</li>
+        <li>Sau khi VVC kiểm soát: xác nhận hết nhiễm nấm trước khi áp dụng điều trị sùi xâm lấn</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head ch-amber">📋 Phác Đồ VVC Ưu Tiên Khi Có Sùi Mào Gà</div>
+      <div class="card-body">
+        <div class="drug-line">
+          <div class="dl-rank first">1</div>
+          <div class="dl-content">
+            <div class="dl-drug">Fluconazole 150 mg uống — liều đơn</div>
+            <div class="dl-detail">Ưu tiên hàng đầu — tránh thuốc đặt âm đạo đồng thời với thuốc điều trị sùi</div>
+            <span class="dl-note">Ưu tiên đường uống</span>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">2</div>
+          <div class="dl-content">
+            <div class="dl-drug">VVC nặng: Fluconazole 150 mg ngày 1 + ngày 4</div>
+            <div class="dl-detail">Hoặc azole tại chỗ 7–14 ngày (dùng tuần tự, không đồng thời với thuốc sùi)</div>
+          </div>
+        </div>
+        <div class="drug-line">
+          <div class="dl-rank alt">✗</div>
+          <div class="dl-content">
+            <div class="dl-drug">Azole tại chỗ dạng dầu — HẠN CHẾ</div>
+            <div class="dl-detail">Nếu cần dùng: phải dùng tuần tự với thuốc điều trị sùi, không đồng thời</div>
+            <span class="dl-note alert">Giảm hiệu quả bao cao su</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seq-flow">
+      <div class="seq-step">
+        <div class="seq-num amber">1</div>
+        <div class="seq-content">
+          <h5>Điều trị VVC hoàn tất</h5>
+          <p>Fluconazole 150 mg uống. Đánh giá hết triệu chứng sau 7–14 ngày.</p>
+        </div>
+      </div>
+      <div class="seq-step">
+        <div class="seq-num amber">2</div>
+        <div class="seq-content">
+          <h5>Xác nhận VVC đã ổn</h5>
+          <p>Hết ngứa, khí hư, ban đỏ. Cân nhắc soi tươi/cấy nấm kiểm tra nếu cần.</p>
+        </div>
+      </div>
+      <div class="seq-step">
+        <div class="seq-num amber">3</div>
+        <div class="seq-content">
+          <h5>Bắt đầu điều trị sùi mào gà</h5>
+          <p>TCA 80–90% (trong âm đạo) hoặc Imiquimod/Podophyllotoxin (sùi ngoài) khi mô đã lành.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════
+     PHẦN III — SÙI MÀO GÀ
+═══════════════════════════ -->
+<div id="sec-smt">
+  <div class="sec-head">
+    <span class="sec-badge rose">Phần III</span>
+    <h2>Phác Đồ Điều Trị Sùi Mào Gà Âm Đạo (Condyloma Acuminata)</h2>
+  </div>
+
+  <div class="alert al-info">
+    <div class="alert-icon">📌</div>
+    <div class="alert-body"><strong>Nguyên tắc quan trọng</strong>Áp dụng sau khi BV/VVC đã được kiểm soát. Lựa chọn phương pháp phụ thuộc <strong>vị trí</strong> của sùi — trong hay ngoài âm đạo, số lượng, kích thước.</div>
+  </div>
+
+  <h3 class="subsec">Điều Trị Theo Vị Trí</h3>
+  <div class="warts-grid">
+    <div class="warts-card">
+      <div class="wc-loc"><span class="wc-dot"></span>Sùi ngoài (Vulva / Tầng sinh môn)</div>
+      <h4>Tự bôi (Patient-applied)</h4>
+      <p>Podophyllotoxin 0.5% solution hoặc 0.15% cream × 3 ngày/tuần, tối đa 4 tuần<br><br>Imiquimod 5% cream, 3 lần/tuần lúc ngủ, tối đa 16 tuần</p>
+    </div>
+    <div class="warts-card">
+      <div class="wc-loc"><span class="wc-dot"></span>Sùi trong âm đạo</div>
+      <h4>Bác sĩ thực hiện</h4>
+      <p>TCA 80–90% bôi tại chỗ (chờ sương trắng xuất hiện trước khi BN đứng/ngồi)<br><br>Laser CO₂ / Điện đốt khi nhiều hoặc kháng trị</p>
+    </div>
+    <div class="warts-card">
+      <div class="wc-loc"><span class="wc-dot"></span>Sùi cổ tử cung</div>
+      <h4>Chuyên khoa phụ khoa</h4>
+      <p>Chuyển soi cổ tử cung (colposcopy). Không tự điều trị. Cần loại trừ tổn thương tiền ung thư (CIN).</p>
+    </div>
+    <div class="warts-card">
+      <div class="wc-loc"><span class="wc-dot"></span>Sùi số lượng nhiều / Kháng trị</div>
+      <h4>Phẫu thuật / Laser</h4>
+      <p>Laser CO₂, phẫu thuật cắt bỏ, áp lạnh (cryotherapy) với nitơ lỏng</p>
+    </div>
+  </div>
+
+  <h3 class="subsec">Chi Tiết Các Phương Pháp Điều Trị Sùi</h3>
+  <div class="card">
+    <div class="card-head ch-rose">Phác Đồ Điều Trị Sùi Mào Gà Chi Tiết (BASHH 2024 / CDC 2021)</div>
+    <div class="card-body">
+      <div class="drug-line">
+        <div class="dl-rank first">P1</div>
+        <div class="dl-content">
+          <div class="dl-drug">Podophyllotoxin 0.5% (Condylox)</div>
+          <div class="dl-detail">Bôi 2 lần/ngày × 3 ngày liên tiếp, nghỉ 4 ngày → lặp lại tối đa 4 chu kỳ. Nếu sau 8 tuần không giảm ≥50% thể tích: chuyển phương pháp khác</div>
+          <span class="dl-note">Patient-applied — ngoài</span>
+          <span class="dl-note alert">CCĐ mang thai</span>
+        </div>
+      </div>
+      <div class="drug-line">
+        <div class="dl-rank first">P2</div>
+        <div class="dl-content">
+          <div class="dl-drug">Imiquimod 5% cream (Aldara)</div>
+          <div class="dl-detail">Bôi lúc ngủ 3 lần/tuần, rửa sạch sau 6–10 giờ, tối đa 16 tuần. Không dùng khi mô đang viêm cấp (VVC/BV chưa kiểm soát)</div>
+          <span class="dl-note">Patient-applied — ngoài</span>
+          <span class="dl-note alert">Tránh mô đang viêm</span>
+        </div>
+      </div>
+      <div class="drug-line">
+        <div class="dl-rank first">P3</div>
+        <div class="dl-content">
+          <div class="dl-drug">TCA 80–90% (Bác sĩ thực hiện)</div>
+          <div class="dl-detail">Bôi lượng nhỏ trực tiếp, chờ xuất hiện lớp sương trắng (frosting). Dung dịch có độ nhớt thấp — thận trọng tránh lan sang mô lành. Dùng được trong âm đạo và thai kỳ.</div>
+          <span class="dl-note">Dùng được trong âm đạo</span>
+          <span class="dl-note">An toàn thai kỳ</span>
+        </div>
+      </div>
+      <div class="drug-line">
+        <div class="dl-rank alt">P4</div>
+        <div class="dl-content">
+          <div class="dl-drug">Cryotherapy (Áp lạnh Nitơ lỏng)</div>
+          <div class="dl-detail">Bác sĩ thực hiện. Hiệu quả cho sùi nhỏ, khu trú. Không cần gây tê thường quy.</div>
+          <span class="dl-note">Provider-applied</span>
+        </div>
+      </div>
+      <div class="drug-line">
+        <div class="dl-rank alt">P5</div>
+        <div class="dl-content">
+          <div class="dl-drug">Sinecatechins 15% (Veregen)</div>
+          <div class="dl-detail">Chiết xuất trà xanh, bôi 3 lần/ngày tối đa 16 tuần. Không dùng trong âm đạo. Không dùng khi mang thai.</div>
+          <span class="dl-note warn">Không dùng trong âm đạo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert al-danger">
+    <div class="alert-icon">🚫</div>
+    <div class="alert-body"><strong>Thai Kỳ — Cảnh Báo Đặc Biệt (BASHH 2024)</strong>Hiện không có thuốc tự bôi nào được cấp phép dùng trong thai kỳ hoặc cho con bú. Imiquimod và Podophyllotoxin: bằng chứng an toàn gần đây có vẻ khả quan nhưng chưa đủ để khuyến cáo. Ưu tiên: TCA, Cryotherapy, hoặc laser CO₂.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════
+     PHẦN IV — TỔNG HỢP SO SÁNH
+═══════════════════════════ -->
+<div id="sec-sum">
+  <div class="sec-head">
+    <span class="sec-badge navy">Phần IV</span>
+    <h2>Bảng Tổng Hợp — Điều Trị Theo Nhóm Bệnh Nhân</h2>
+  </div>
+
+  <div class="sum-tbl-wrap">
+    <table class="sum-tbl">
+      <thead>
+        <tr>
+          <th style="width:18%">Tình trạng</th>
+          <th style="width:38%">✅ Không có sùi mào gà</th>
+          <th style="width:38%">⚠️ Có sùi mào gà âm đạo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-cat">BV nhẹ–trung bình</td>
+          <td class="col2">Metro 500mg uống × 7 ngày<br><em>hoặc</em> Metro gel 5 ngày<br><em>hoặc</em> Clindamycin cream 7 ngày</td>
+          <td class="col3"><strong>Metro uống ưu tiên</strong> — không dùng gel/cream âm đạo đồng thời với thuốc sùi. Điều trị BV hoàn tất trước khi bắt đầu điều trị sùi.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">BV tái phát (RBV)</td>
+          <td class="col2">Metro gel 2×/tuần × ≥3 tháng<br>+ Fluconazole 150mg/tuần dự phòng<br>± Boric acid 600mg/ngày × 30 ngày</td>
+          <td class="col3">Như cột trái. Ưu tiên Metro uống giai đoạn tấn công. Boric acid âm đạo có thể dùng nhưng dùng tuần tự với thuốc sùi.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">VVC nhẹ</td>
+          <td class="col2">Fluconazole 150mg liều đơn<br><em>hoặc</em> Azole tại chỗ 7 ngày</td>
+          <td class="col3"><strong>Fluconazole uống ưu tiên</strong>. Kiểm soát VVC hoàn toàn trước khi điều trị sùi. Tránh azole dạng dầu đồng thời với thuốc sùi.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">VVC nặng</td>
+          <td class="col2">Fluconazole 150mg ngày 1 + ngày 4<br><em>hoặc</em> Azole tại chỗ 10–14 ngày</td>
+          <td class="col3">Như cột trái. Không điều trị sùi cho đến khi VVC nặng đã thuyên giảm hoàn toàn.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">RVVC</td>
+          <td class="col2">Fluconazole ức chế 6 tháng<br><em>hoặc</em> Oteseconazole / Ibrexafungerp</td>
+          <td class="col3">Như cột trái. Tránh thuốc đặt âm đạo trong giai đoạn đang điều trị sùi tích cực.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">Sùi âm đạo</td>
+          <td class="col2">—</td>
+          <td class="col3">TCA 80–90% (trong âm đạo) ưu tiên. Imiquimod/Podophyllotoxin cho sùi ngoài <strong>sau khi VVC/BV đã ổn</strong>.</td>
+        </tr>
+        <tr>
+          <td class="col-cat">Sùi cổ tử cung</td>
+          <td class="col2">—</td>
+          <td class="col3">Chuyển chuyên khoa phụ khoa — soi cổ tử cung bắt buộc, không tự điều trị.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsec">Bảng Thuốc — Liều, Thai Kỳ, Tương Tác</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Thuốc</th>
+          <th>Liều chuẩn</th>
+          <th>Thai kỳ</th>
+          <th>Lưu ý đặc biệt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Metronidazole uống</strong></td>
+          <td>500 mg × 2 lần × 7 ngày</td>
+          <td><span class="tag tag-warn">Thận trọng T1</span></td>
+          <td>Ưu tiên khi có sùi mào gà đồng thời</td>
+        </tr>
+        <tr>
+          <td><strong>Tinidazole uống</strong></td>
+          <td>2g liều đơn</td>
+          <td><span class="tag tag-no">Tránh</span></td>
+          <td>Tuân thủ tốt</td>
+        </tr>
+        <tr>
+          <td><strong>Clindamycin cream</strong></td>
+          <td>2% × 7 đêm</td>
+          <td><span class="tag tag-ok">An toàn</span></td>
+          <td>Làm giảm hiệu quả cao su latex 5 ngày</td>
+        </tr>
+        <tr>
+          <td><strong>Fluconazole uống</strong></td>
+          <td>150mg liều đơn</td>
+          <td><span class="tag tag-no">CCĐ T1</span></td>
+          <td>Ưu tiên khi có sùi (thay azole đặt)</td>
+        </tr>
+        <tr>
+          <td><strong>Clotrimazole âm đạo</strong></td>
+          <td>500mg đặt ngày 1,4,7</td>
+          <td><span class="tag tag-ok">An toàn</span></td>
+          <td>Dạng dầu làm giảm hiệu quả cao su</td>
+        </tr>
+        <tr>
+          <td><strong>Boric acid âm đạo</strong></td>
+          <td>600mg/ngày × 14–30 ngày</td>
+          <td><span class="tag tag-no">CCĐ tuyệt đối</span></td>
+          <td>Chỉ viên nang gelatin đặt âm đạo</td>
+        </tr>
+        <tr>
+          <td><strong>Fluconazole duy trì</strong></td>
+          <td>150mg/tuần × 6 tháng</td>
+          <td><span class="tag tag-no">Tránh</span></td>
+          <td>Theo dõi kháng thuốc định kỳ</td>
+        </tr>
+        <tr>
+          <td><strong>Oteseconazole</strong></td>
+          <td>Theo phác đồ FDA</td>
+          <td><span class="tag tag-no">CCĐ + ngừa thai</span></td>
+          <td>Chưa có tại VN; RVVC kháng fluconazole</td>
+        </tr>
+        <tr>
+          <td><strong>Ibrexafungerp</strong></td>
+          <td>1 ngày/tháng × 6 tháng</td>
+          <td><span class="tag tag-no">CCĐ</span></td>
+          <td>Non-azole; RCT Phase 3 AJOG 2025</td>
+        </tr>
+        <tr>
+          <td><strong>Podophyllotoxin</strong></td>
+          <td>0.5% × 3 ngày/tuần × 4 tuần</td>
+          <td><span class="tag tag-no">CCĐ</span></td>
+          <td>Chỉ sùi ngoài; không dùng khi mô viêm</td>
+        </tr>
+        <tr>
+          <td><strong>Imiquimod 5%</strong></td>
+          <td>3 lần/tuần × tối đa 16 tuần</td>
+          <td><span class="tag tag-no">Không đủ data</span></td>
+          <td>Không dùng khi VVC/BV chưa kiểm soát</td>
+        </tr>
+        <tr>
+          <td><strong>TCA 80–90%</strong></td>
+          <td>Bác sĩ bôi tại chỗ mỗi lần khám</td>
+          <td><span class="tag tag-ok">An toàn</span></td>
+          <td>Dùng được trong âm đạo; thận trọng lan sang mô lành</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════
+     PHẦN V — CẢNH BÁO
+═══════════════════════════ -->
+<div id="sec-caution">
+  <div class="sec-head">
+    <span class="sec-badge rose">Cảnh Báo</span>
+    <h2>Cảnh Báo Lâm Sàng Quan Trọng</h2>
+  </div>
+
+  <div class="alert al-danger">
+    <div class="alert-icon">🚫</div>
+    <div class="alert-body">
+      <strong>Off-label — Không có phác đồ chuẩn hóa FDA/EMA</strong>
+      Không có phác đồ kết hợp BV/VVC + Condyloma nào được FDA/EMA chính thức chấp thuận. Tất cả phác đồ phối hợp dưới đây dựa trên suy luận lâm sàng từ hướng dẫn riêng lẻ. Quyết định điều trị tuần tự/song song phải dựa trên đánh giá lâm sàng cá nhân.
+    </div>
+  </div>
+
+  <div class="alert al-danger">
+    <div class="alert-icon">🤰</div>
+    <div class="alert-body">
+      <strong>Thai Kỳ — Các Chống Chỉ Định Cần Nhớ</strong>
+      Fluconazole uống CCĐ 3 tháng đầu (nguy cơ dị tật tim/sọ mặt, sảy thai). Boric acid tuyệt đối CCĐ toàn thai kỳ. Tinidazole tránh toàn bộ thai kỳ. Podophyllotoxin và Imiquimod chưa đủ bằng chứng an toàn. Ưu tiên: Clotrimazole, Metronidazole (T2–T3), TCA, Cryotherapy cho sùi.
+    </div>
+  </div>
+
+  <div class="alert al-warn">
+    <div class="alert-icon">🔬</div>
+    <div class="alert-body">
+      <strong>Kháng Fluconazole — Khi Nào Nghi Ngờ?</strong>
+      (1) Điều trị fluconazole đúng liều ≥ 2–3 đợt không đáp ứng. (2) Tiền sử nhiều đợt BV + RVVC với phơi nhiễm kháng sinh lặp lại — 68% phân lập kháng fluconazole có tiền sử RBV (Sobel 2024). (3) Cấy nấm vẫn dương tính sau điều trị. → Chuyển: Boric acid, Ibrexafungerp, hoặc Oteseconazole.
+    </div>
+  </div>
+
+  <div class="alert al-info">
+    <div class="alert-icon">🧴</div>
+    <div class="alert-body">
+      <strong>Clindamycin Cream — Lưu Ý Bao Cao Su</strong>
+      Clindamycin cream dạng dầu làm giảm hiệu quả bao cao su latex trong 5 ngày sau dùng. Cần tư vấn bệnh nhân sử dụng biện pháp tránh thai thay thế trong giai đoạn này.
+    </div>
+  </div>
+
+  <div class="alert al-info">
+    <div class="alert-icon">🍷</div>
+    <div class="alert-body">
+      <strong>Metronidazole và Rượu — Xem Lại</strong>
+      Cảnh báo disulfiram-like kinh điển hiện được xem lại (CDC 2021). Metronidazole không ức chế acetaldehyde dehydrogenase như disulfiram. Phản ứng xấu khi kết hợp với rượu có thể do rượu đơn thuần hoặc tác dụng phụ của metronidazole. Không cần kiêng rượu tuyệt đối nhưng vẫn nên tư vấn thận trọng.
+    </div>
+  </div>
+
+  <div class="alert al-sage">
+    <div class="alert-icon">🔄</div>
+    <div class="alert-body">
+      <strong>Theo Dõi Bắt Buộc</strong>
+      Tái khám sau 7–14 ngày với cả hai chẩn đoán. Đánh giá đáp ứng và phát hiện tái phát sớm. Cấy nấm định kỳ khi dùng azole dài hạn. Thông báo xét nghiệm HPV typing nếu chưa có.
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════
+     PHẦN VI — TÀI LIỆU
+═══════════════════════════ -->
+<div id="sec-ref">
+  <div class="sec-head">
+    <span class="sec-badge sage">Tài Liệu</span>
+    <h2>Tài Liệu Tham Khảo Chính</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="ref-wrap">
+        <div class="ref-item">
+          <div class="ref-n">1</div>
+          <div>Workowski KA et al. <em>Sexually Transmitted Infections Treatment Guidelines, 2021.</em> <strong>MMWR</strong> 2021; 70(4):1–187. <a href="https://www.cdc.gov/std/treatment-guidelines" target="_blank">cdc.gov/std/treatment-guidelines</a></div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">2</div>
+          <div>WHO. <em>Recommendations for the treatment of T. vaginalis, M. genitalium, C. albicans, bacterial vaginosis and HPV (anogenital warts).</em> Geneva: WHO, 2024. | WHO/SHS/2024</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">3</div>
+          <div>BASHH. <em>National Guideline for the Management of Anogenital Warts.</em> 2024. British Association for Sexual Health and HIV.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">4</div>
+          <div>ACOG Practice Bulletin 215: <em>Vaginitis in Nonpregnant Patients.</em> 2020/Cập nhật 2025. American College of Obstetrics and Gynecology.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">5</div>
+          <div>ACOG Clinical Update: <em>Partner Therapy for Recurrent Bacterial Vaginosis.</em> 2025.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">6</div>
+          <div>Sobel JD, Vempati YS. <em>Bacterial Vaginosis and Vulvovaginal Candidiasis Pathophysiologic Interrelationship.</em> <strong>Microorganisms</strong> 2024; 12(1):108. | PMID: 38257982</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">7</div>
+          <div>Rautemaa-Richardson R, Sobel JD. <em>State-of-the-Art Review: Managing Vulvovaginal Candidiasis.</em> <strong>Clinical Infectious Diseases</strong> 2026; 82(3):371–382.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">8</div>
+          <div>Goje O et al. <em>A phase 3, multicenter, RCT of monthly oral ibrexafungerp to reduce RVVC.</em> <strong>AJOG</strong> 2025; 233:617.e1–18. | DOI: 10.1016/j.ajog.2025.07.040</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">9</div>
+          <div>Sobel JD et al. <em>Recurrent Bacterial Vaginosis: An Unmet Therapeutic Challenge — Long-Term Suppressive Regimen (n=105).</em> PMC8460079. 2021.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">10</div>
+          <div>De Seta F, Warris A, Roselletti E. <em>New insights toward personalized therapies for VVC and vaginal co-infections.</em> <strong>Frontiers in Microbiology</strong> 2025; 16:1625952.</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">11</div>
+          <div>Xiao B et al. <em>Correlation Analysis of Vaginal Microbiome Changes and BV+VVC Mixed Vaginitis Prognosis.</em> <strong>Front Cell Infect Microbiol</strong> 2022. | PMC8970117</div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-n">12</div>
+          <div>Abbe C, Mitchell CM. <em>Bacterial vaginosis: a review of approaches to treatment and prevention.</em> <strong>Frontiers in Reproductive Health</strong> 2023. | PMC10264601</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert al-warn" style="margin-top:20px;">
+    <div class="alert-icon">📌</div>
+    <div class="alert-body">
+      <strong>Khoảng Trống Bằng Chứng</strong>
+      Không có RCT quy mô lớn nào về phác đồ chuẩn hóa cho BV/VVC đồng thời sùi mào gà. Khuyến cáo kiểm tra UpToDate / DynaMed trực tiếp (yêu cầu tài khoản tổ chức) cho cập nhật theo thời gian thực — đặc biệt chương "Candida vulvovaginitis: treatment" (cập nhật 4/2024) và "Bacterial vaginosis: treatment" (cập nhật 2/2025) của Sobel JD & Mitchell C.
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer style="background:var(--navy);color:rgba(255,255,255,0.45);text-align:center;padding:24px 20px;font-size:12px;line-height:1.9;">
+  <strong style="color:rgba(255,255,255,0.8);">Tài liệu dành riêng cho bác sĩ chuyên khoa</strong><br>
+  Tổng hợp từ CDC 2021 · WHO 2024 · BASHH 2024 · ACOG 2025 · CID 2026 · AJOG 2025<br>
+  Cập nhật: Tháng 5, 2026 · Không thay thế nhận định lâm sàng cá thể hóa
+</footer>
+
+<script>
+// ── Toggle panels
+function switchGroup(section, group) {
+  const noWartsPanel = document.getElementById(section + '-no-warts');
+  const wartsPanel   = document.getElementById(section + '-warts');
+  const toggle       = document.getElementById(section + '-toggle');
+  const btns         = toggle.querySelectorAll('.group-btn');
+
+  if (group === 'no-warts') {
+    noWartsPanel.classList.add('active');
+    wartsPanel.classList.remove('active');
+    btns[0].classList.add('active');
+    btns[1].classList.remove('active');
+  } else {
+    wartsPanel.classList.add('active');
+    noWartsPanel.classList.remove('active');
+    btns[1].classList.add('active');
+    btns[0].classList.remove('active');
+  }
+}
+
+// ── Smooth scroll to section
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = 56; // nav height
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+// ── Highlight active nav tab on scroll
+const sections = ['sec-bv','sec-vvc','sec-smt','sec-sum','sec-caution','sec-ref'];
+const tabs = document.querySelectorAll('.nav-tab');
+
+window.addEventListener('scroll', () => {
+  let current = 0;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 70) current = i;
+  });
+  tabs.forEach((t, i) => t.classList.toggle('active', i === current));
+}, { passive: true });
+</script>
+</body>
+</html>
